@@ -71,4 +71,6 @@ UNIQUE (member_id, product_id): one review per member per product.
 5. **Cascade deletes.** Deleting a review deletes all its comments. Deleting a comment deletes its replies, so no orphaned replies remain. Done with ON DELETE CASCADE.
 6. **Rating 1 to 5** and non-blank text are CHECK constraints.
 7. **Rules needing business logic** (review author may not post a top-level comment but may reply; only the owner edits or deletes a review; only the author deletes a comment) live in the stored procedures, because they depend on the calling member.
-8. Existing 5 tables are unchanged.
+8. Existing 5 tables are unchanged.9. **Replies.** Any member may reply to any comment on the review, including the review author (who may only reply, never write a top-level comment). A reply must be on the same review as its parent.
+10. **Deleting a comment** deletes its whole reply subtree (cascade). Only the comment author may delete it.
+11. **get_comments** returns the thread flattened in display order using a recursive query, with a depth value for indenting.

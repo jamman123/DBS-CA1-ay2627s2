@@ -15,7 +15,7 @@ Node.js, Express and PostgreSQL online shop with review management, comment mana
 2. **Create tables and seed data.** Connect to `ecommerce` and run, in order:
    1. `ecommerce/CreateDbTable.sql` (creates all tables, including `review` and `comment`)
    2. `ecommerce/SeedData.sql`
-3. **Create the functions and stored procedures.** Run `ecommerce/ReviewFunctions.sql` (review functions). The combined `functions_&_stored_procedures.sql` export will be added at the end.
+3. **Create the functions and stored procedures.** Run `ecommerce/ReviewFunctions.sql` and `ecommerce/CommentFunctions.sql`. The combined `functions_&_stored_procedures.sql` export will be added at the end.
 4. **Configure environment variables.** In the `ecommerce` folder, copy `.env.example` to `.env` and fill in your own values:
    ```
    PORT=3000
@@ -57,7 +57,7 @@ See [docs/DatabaseDesign.md](docs/DatabaseDesign.md) for the ERD, constraints an
 ## Status
 - [x] Database design (review and comment tables)
 - [x] Review functions: `create_review`, `update_review`, `delete_review`, `get_reviews`
-- [ ] Comment procedures: `create_comment`, `get_comments`, `delete_comment`
+- [x] Comment functions: `create_comment`, `get_comments`, `delete_comment`
 - [ ] Review and comment pages
 - [ ] `get_sale_order_summary` and the admin dashboard
 
