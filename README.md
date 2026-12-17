@@ -45,7 +45,7 @@ All seeded members use the password `Password1!`.
 |---|---|
 | `/auth/login`, `/auth/register` | Everyone |
 | `/product/retrieve` | Members (products, reviews and comments) |
-| `/review/create`, `/review/retrieve/all`, `/review/update`, `/review/delete` | Members |
+| `/review/create`, `/review/retrieve/all`, `/review/update?id=`, `/review/delete?id=` | Members |
 | `/admin/dashboard/salesOrderSummary` | Admin only |
 
 ## Database design
@@ -58,7 +58,8 @@ See [docs/DatabaseDesign.md](docs/DatabaseDesign.md) for the ERD, constraints an
 - [x] Database design (review and comment tables)
 - [x] Review functions: `create_review`, `update_review`, `delete_review`, `get_reviews`
 - [x] Comment functions: `create_comment`, `get_comments`, `delete_comment`
-- [ ] Review and comment pages
+- [x] Review pages (create, view, update, delete)
+- [ ] Comments on the product page
 - [ ] `get_sale_order_summary` and the admin dashboard
 
 ## Project structure
