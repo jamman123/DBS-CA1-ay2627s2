@@ -75,3 +75,4 @@ UNIQUE (member_id, product_id): one review per member per product.
 9. **Replies.** Any member may reply to any comment on the review, including the review author (who may only reply, never write a top-level comment). A reply must be on the same review as its parent.
 10. **Deleting a comment** deletes its whole reply subtree (cascade). Only the comment author may delete it.
 11. **get_comments** returns the thread flattened in display order using a recursive query, with a depth value for indenting.
+12. **Dashboard figures.** Order items store no price, so amounts use the current product.unit_price. Cancelled orders are excluded from grouped figures and totals unless filtered for (grouping by status still shows them). Age groups use the member's age today. Orders with no items do not appear.
