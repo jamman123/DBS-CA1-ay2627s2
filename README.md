@@ -60,7 +60,7 @@ See [docs/DatabaseDesign.md](docs/DatabaseDesign.md) for the ERD, constraints an
 - [x] Comment functions: `create_comment`, `get_comments`, `delete_comment`
 - [x] Review pages (create, view, update, delete)
 - [x] Comments and replies on the product page (`/product/retrieve/?id=`)
-- [ ] `get_sale_order_summary` and the admin dashboard
+- [x] `get_sale_order_summary` and the admin dashboard (filter, group, sort, Export CSV)
 
 ## Project structure
 ```

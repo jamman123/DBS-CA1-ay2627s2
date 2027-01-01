@@ -56,7 +56,7 @@
       <div class="page-title-bar">
         <div>
           <h1 class="page-title">Sales Order Summary</h1>
-          <p class="page-subtitle">Filter, sort and analyse sales data across all orders</p>
+          <p class="page-subtitle">Filter, sort and analyse sales data. Cards and grouped figures exclude cancelled orders unless you filter for them.</p>
         </div>
         <div class="title-actions">
           <button class="btn-export" onclick="exportCSV()">⬇ Export CSV</button>
@@ -151,10 +151,15 @@
           <div class="filter-group">
             <label class="filter-label">Sort By</label>
             <select id="sortBy" class="filter-input">
-              <option value="order_date">Order Date (Latest First)</option>
-              <option value="total_amount">Total Amount (Highest First)</option>
-              <option value="customer_name">Customer Name (A–Z)</option>
+              <option value="">Default</option>
+              <option value="order_date">Order Date</option>
+              <option value="total_amount">Total Amount / Spending</option>
+              <option value="quantity">Quantity / Units Sold</option>
+              <option value="order_count">Number of Orders</option>
+              <option value="avg_order_value">Average Order Value</option>
+              <option value="customer_name">Customer Name</option>
               <option value="status">Status</option>
+              <option value="label">Group Name</option>
             </select>
           </div>
 
@@ -179,6 +184,48 @@
             </select>
           </div>
 
+
+          <!-- Grouping, ranking and extra filters -->
+          <div class="filter-group">
+            <label class="filter-label">Sort Direction</label>
+            <select id="sortDir" class="filter-input">
+              <option value="">Default</option>
+              <option value="desc">Descending</option>
+              <option value="asc">Ascending</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Age Group</label>
+            <select id="ageGroup" class="filter-input">
+              <option value="">All Ages</option>
+              <option value="Under 20">Under 20</option>
+              <option value="20-29">20-29</option>
+              <option value="30-39">30-39</option>
+              <option value="40-49">40-49</option>
+              <option value="50 and above">50 and above</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Group By</label>
+            <select id="groupBy" class="filter-input">
+              <option value="none">No grouping (order lines)</option>
+              <option value="product">Product</option>
+              <option value="category">Category</option>
+              <option value="member">Member</option>
+              <option value="gender">Gender</option>
+              <option value="age_group">Age Group</option>
+              <option value="status">Order Status</option>
+              <option value="month">Month</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Show Top N (blank = all)</label>
+            <input type="number" id="limitRows" min="1" class="filter-input"/>
+          </div>
+
         </div>
 
         <!-- Search Button -->
@@ -201,7 +248,7 @@
 
         <div class="table-wrapper">
           <table class="data-table" id="summaryTable">
-            <thead>
+            <thead id="summaryTableHead">
               <tr>
                 <th>Order ID</th>
                 <th>Order Date</th>
