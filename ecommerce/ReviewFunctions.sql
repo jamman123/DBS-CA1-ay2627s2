@@ -182,3 +182,36 @@ BEGIN
     ORDER BY r.created_at DESC, r.id DESC;
 END;
 $$;
+
+-- --------------------------------------------
+-- get_product_reviews(product) -> every review of a product, newest first
+-- (used by the single product page)
+-- --------------------------------------------
+DROP FUNCTION IF EXISTS public.get_product_reviews(INTEGER);
+CREATE OR REPLACE FUNCTION public.get_product_reviews(
+    p_product_id INTEGER
+) RETURNS TABLE (
+    review_id     INTEGER,
+    member_id     INTEGER,
+    username      VARCHAR,
+    rating        SMALLINT,
+    review_text   TEXT,
+    created_at    TIMESTAMP,
+    updated_at    TIMESTAMP,
+    comment_count BIGINT
+)
+LANGUAGE plpgsql AS $$
+BEGIN
+    IF p_product_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.product p WHERE p.id = p_product_id) THEN
+        RAISE EXCEPTION 'Product does not exist.';
+    END IF;
+
+    RETURN QUERY
+    SELECT r.id, r.member_id, m.username, r.rating, r.review_text, r.created_at, r.updated_at,
+           (SELECT COUNT(*) FROM public.comment c WHERE c.review_id = r.id)
+    FROM public.review r
+    JOIN public.member m ON m.id = r.member_id
+    WHERE r.product_id = p_product_id
+    ORDER BY r.created_at DESC, r.id DESC;
+END;
+$$;

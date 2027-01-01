@@ -1,4 +1,5 @@
 const productModel = require("../models/productModel");
+const { toInt, handleError } = require("../utils/dbErrors");
 
 const getAllProducts = async (req, res) => {
   try {
@@ -12,15 +13,10 @@ const getAllProducts = async (req, res) => {
 
 const getProductById = async (req, res) => {
   try {
-    const { id } = req.params;
-    const data = await productModel.getProductWithReviews(id);
-    if (!data.product) {
-      return res.status(404).json({ success: false, message: "Product not found." });
-    }
+    const data = await productModel.getProductWithReviews(toInt(req.params.id));
     res.json({ success: true, ...data });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Server error." });
+    handleError(err, res);
   }
 };
 

@@ -319,3 +319,24 @@ body {
 
 .no-results-icon { font-size: 3rem; margin-bottom: 12px; }
 .no-results h3 { font-size: 1.1rem; margin-bottom: 6px; color: #555; }
+/* Single product view, reviews and comments */
+.hidden { display: none !important; }
+.message.success { background: #e7f6ec; color: #1e6b3a; border: 1px solid #b7e0c4; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+.btn-view { display: block; text-align: center; padding: 9px; margin-bottom: 8px; border: 1.5px solid #1b6ca8; color: #1b6ca8; border-radius: 8px; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+.back-link { display: inline-block; margin-bottom: 16px; color: #1b6ca8; text-decoration: none; }
+.detail-card, .review-block { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); padding: 20px; margin-bottom: 18px; }
+.detail-price { font-weight: 700; color: #1b6ca8; margin-top: 8px; }
+.reviews-heading { margin: 8px 0 14px; }
+.review-head, .comment-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.review-stars { color: #f5a623; letter-spacing: 1px; }
+.review-date { font-size: 0.78rem; color: #888; }
+.review-body { white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
+.thread { margin-top: 14px; }
+.comment { border-left: 3px solid #d6e4f0; padding: 8px 12px; margin-top: 8px; background: #f8fafc; border-radius: 0 8px 8px 0; }
+.comment-actions { display: flex; gap: 14px; margin-top: 6px; }
+.link-btn { background: none; border: none; color: #1b6ca8; cursor: pointer; font-size: 0.82rem; padding: 0; }
+.link-btn.danger { color: #c62828; }
+.comment-form { display: flex; gap: 10px; margin-top: 10px; align-items: flex-start; }
+.comment-form textarea { flex: 1; min-height: 44px; padding: 8px 12px; border: 1.5px solid #ddd; border-radius: 8px; font-family: inherit; resize: vertical; }
+.btn-small { background: #1b6ca8; color: #fff; border: none; border-radius: 8px; padding: 9px 14px; cursor: pointer; font-weight: 600; }
+.no-comments { color: #777; font-size: 0.85rem; margin-top: 12px; }

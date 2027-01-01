@@ -33,6 +33,13 @@
   <!-- Main Content -->
   <main class="main-content">
 
+    <!-- Message -->
+    <div id="message" class="message hidden"></div>
+
+    <!-- Single product view (shown for /product/retrieve/?id=) -->
+    <div id="productDetail" class="hidden"></div>
+
+    <div id="listView">
     <!-- Search & Filter Bar -->
     <div class="filter-bar">
       <input type="text" id="searchInput" placeholder="🔍  Search products..." class="search-input" oninput="filterProducts()"/>
@@ -65,9 +72,6 @@
       <span id="productCount">Loading products...</span>
     </div>
 
-    <!-- Message -->
-    <div id="message" class="message hidden"></div>
-
     <!-- Product Grid -->
     <div class="product-grid" id="productGrid">
       <!-- Skeleton loaders -->
@@ -79,12 +83,16 @@
       <div class="product-card skeleton"></div>
     </div>
 
+    </div>
+
   </main>
 
   <footer class="footer">
     <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
   </footer>
 
+  <script src="/review/common.js"></script>
   <script src="/product/retrieve/script.js"></script>
+  <script src="/product/retrieve/comments.js"></script>
 </body>
 </html>

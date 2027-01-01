@@ -9,30 +9,15 @@ document.addEventListener("DOMContentLoaded", () => {
     window.location.href = "/auth/login";
     return;
   }
-  loadProducts();
+  const productId = new URLSearchParams(window.location.search).get("id");
+  if (productId) {
+    initProductDetail(productId);
+  } else {
+    loadProducts();
+  }
 });
 
-// =============================================================
-// TODO: Implement this function to create a comment
-// This function should:
-// 1. Read the review ID and comment text from the form
-// 2. Send a POST request to /api/comment/create
-// 3. Display a success or error message
-// =============================================================
-function createComment(reviewId) {
-  // TODO: Students to implement this function
-}
-
-// =============================================================
-// TODO: Implement this function to delete a comment
-// This function should:
-// 1. Read the comment ID from the form
-// 2. Send a DELETE request to /api/comment/delete
-// 3. Display a success or error message
-// =============================================================
-function deleteComment(commentId) {
-  // TODO: Students to implement this function
-}
+// Comment functions are in comments.js
 
 async function loadProducts() {
   const token = localStorage.getItem("token");
@@ -85,6 +70,7 @@ function renderProducts(products) {
             <span class="product-price">S$${parseFloat(p.unitPrice).toFixed(2)}</span>
             <span class="product-stock ${stockClass}">${stockLabel}</span>
           </div>
+          <a class="btn-view" href="/product/retrieve/?id=${p.id}">💬 Reviews &amp; Comments</a>
           <button class="btn-review" onclick="goToReview(${p.id}, '${encodeURIComponent(p.name)}')">
             ✍️ Write a Review
           </button>
@@ -117,11 +103,6 @@ function goToReview(productId, productName) {
   localStorage.setItem("selectedProductId", productId);
   localStorage.setItem("selectedProductName", decodeURIComponent(productName));
   window.location.href = "/review/create";
-}
-
-function logout() {
-  localStorage.clear();
-  window.location.href = "/auth/login";
 }
 
 function showError(msg) {
