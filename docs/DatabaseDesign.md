@@ -1,5 +1,7 @@
 # Database Design: Review and Comment
 
+![ERD](ERD.png)
+
 ## ERD (new entities: review, comment)
 
 ```mermaid
