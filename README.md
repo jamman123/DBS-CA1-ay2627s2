@@ -15,7 +15,7 @@ Node.js, Express and PostgreSQL online shop with review management, comment mana
 2. **Create tables and seed data.** Connect to `ecommerce` and run, in order:
    1. `ecommerce/CreateDbTable.sql` (creates all tables, including `review` and `comment`)
    2. `ecommerce/SeedData.sql`
-3. **Create the functions and stored procedures.** Run `ecommerce/ReviewFunctions.sql`, `ecommerce/CommentFunctions.sql` and `ecommerce/SalesSummaryFunction.sql`. The combined `functions_&_stored_procedures.sql` export will be added at the end.
+3. **Create the functions and stored procedures.** Run `ecommerce/ReviewFunctions.sql`, `ecommerce/CommentFunctions.sql` and `ecommerce/SalesSummaryFunction.sql`. A combined export of the database (functions and table definitions) is in `functions_&_stored_procedures.sql`.
 4. **Configure environment variables.** In the `ecommerce` folder, copy `.env.example` to `.env` and fill in your own values:
    ```
    PORT=3000
@@ -55,6 +55,7 @@ See [docs/DatabaseDesign.md](docs/DatabaseDesign.md) for the ERD, constraints an
 - `comment`: belongs to a review. `parent_comment_id` makes replies nest to any depth. Deleting a review or a comment cascades to its comments or replies.
 
 ## Status
+All features below are complete.
 - [x] Database design (review and comment tables)
 - [x] Review functions: `create_review`, `update_review`, `delete_review`, `get_reviews`
 - [x] Comment functions: `create_comment`, `get_comments`, `delete_comment`
